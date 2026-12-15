@@ -29,7 +29,7 @@ public sealed class SendingTests
     [Theory]
     [InlineData("mime")]
     [InlineData("soap")]
-    public void A_270_goes_in_a_core_envelope_and_the_271_comes_back(string envelope)
+    public async Task A_270_goes_in_a_core_envelope_and_the_271_comes_back(string envelope)
     {
         using var mock = new MockClearinghouse();
         var list = List();
@@ -37,7 +37,7 @@ public sealed class SendingTests
         var whole = InquiryBuilder.Build(list, InquiryTests.SampleSettings, InquiryTests.SampleTime);
         var one = InquiryBuilder.Build([kenji], InquiryTests.SampleSettings, InquiryTests.SampleTime, whole.Traces);
         using var http = new HttpClient();
-        var r = new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), MockClearinghouse.Password, InquiryTests.SampleTime).GetAwaiter().GetResult();
+        var r = await new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), MockClearinghouse.Password, InquiryTests.SampleTime);
         Assert.True(r.Ok, $"{r.ErrorCode} {r.ErrorMessage}");
         Assert.Equal(CoreClient.ResponseType, r.PayloadType);
         var answer = Assert.Single(EligibilityReader.Parse(r.Payload).People);
@@ -48,17 +48,17 @@ public sealed class SendingTests
         Assert.Matches(@"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$", sent["TimeStamp"]);
         Assert.Equal(one.Text, sent["Payload"]);
 
-        var wrong = new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), "guess", InquiryTests.SampleTime).GetAwaiter().GetResult();
+        var wrong = await new CoreClient(http).SendAsync(one.Text, Settings(mock, envelope), "guess", InquiryTests.SampleTime);
         Assert.Equal(("UserNameAndPasswordInvalid", false), (wrong.ErrorCode, wrong.Ok));
     }
 
     [Fact]
-    public void A_whole_list_asked_in_real_time_gives_the_worklist_the_answer_files_give()
+    public async Task A_whole_list_asked_in_real_time_gives_the_worklist_the_answer_files_give()
     {
         using var mock = new MockClearinghouse { Failures = 1 };
         var folder = Directory.CreateTempSubdirectory("elig-answers-").FullName;
         using var http = new HttpClient();
-        var asked = RealTime.AskAsync(List(), InquiryTests.SampleSettings, Settings(mock), MockClearinghouse.Password, new CoreClient(http), folder, InquiryTests.SampleTime).GetAwaiter().GetResult();
+        var asked = await RealTime.AskAsync(List(), InquiryTests.SampleSettings, Settings(mock), MockClearinghouse.Password, new CoreClient(http), folder, InquiryTests.SampleTime);
         Assert.Equal(12, asked.Count);
         Assert.Equal(("HARTWELL", "Receiver Down", (string?)null), (asked[0].Appointment.Last, asked[0].Response.ErrorCode, asked[0].Saved));
         Assert.Equal(11, Directory.GetFiles(folder).Length);

@@ -129,6 +129,12 @@ ELIG_SHOTS=Screenshots dotnet test --filter Screenshots     # the README's pictu
   goes through Ask Now's question; `write_inquiry` and `write_auth_request` need values allowed; reports are masked unless allowed.
 - **New tools** need `[Description]` on the tool and every parameter (snake_case names), a place in
   `AgentTests.ToolNames`, a test, and a line in the README. Recipes are run call by call.
+- **The icon** is drawn in `src/AVAEligibility/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
+  run `make-icons.sh` beside them after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
+  window gets the icon from a style in `App.cs`, so new windows need nothing. On macOS the build (`build.yml`, on
+  Linux) puts everything published in `AVAEligibility.app/Contents/MacOS` with `packaging/macos/Info.plist` (its
+  version follows `Directory.Build.props`'s); on Linux, `AVAEligibility install-desktop` (`DesktopEntry.cs`, run by
+  `Program` before any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVAEligibility`.
 - **No real data in the repository.** Every person, payer, member ID and NPI in the samples is invented.
 
 ## Making a change

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- AVA Eligibility's icon: a member's coverage card, and the shield of the coverage it answers for (a medical
+       cross). One of a family with AVA Claim Scrubber (a claim under a magnifier) and AVA Remittance (a remittance
+       slip and coins): the same dark tile and paper, each with its own colour and object. The source of
+       AppIcon.ico, AppIcon.png and AppIcon.icns (with AppIcon-small.svg for the smallest sizes): run make-icons.sh
+       beside it after changing it. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22324a"/>
+      <stop offset="1" stop-color="#101a28"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f8fc"/>
+      <stop offset="1" stop-color="#d9e2ec"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9ff"/>
+      <stop offset="1" stop-color="#2f74e0"/>
+    </linearGradient>
+    <clipPath id="card"><rect x="28" y="52" width="184" height="128" rx="16"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="44" fill="url(#tile)"/>
+  <rect x="9.5" y="9.5" width="237" height="237" rx="42.5" fill="none" stroke="#3a4d66" stroke-width="3"/>
+  <!-- the card: a coloured band, the member, and lines -->
+  <g clip-path="url(#card)">
+    <rect x="28" y="52" width="184" height="128" fill="url(#paper)"/>
+    <rect x="28" y="52" width="184" height="30" fill="#4a9bff"/>
+  </g>
+  <g fill="#3a7fe6">
+    <circle cx="74" cy="114" r="17"/>
+    <path d="M44 166 Q44 136 74 136 Q104 136 104 166 Z"/>
+  </g>
+  <g fill="#8193a9">
+    <rect x="118" y="102" width="74" height="10" rx="5"/>
+    <rect x="118" y="124" width="40" height="10" rx="5"/>
+    <rect x="118" y="146" width="24" height="10" rx="5"/>
+  </g>
+  <!-- the coverage: a shield with a medical cross -->
+  <path d="M182 126 L230 142 V174 Q230 212 182 232 Q134 212 134 174 V142 Z" fill="#0b1119" stroke="#0b1119" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M182 126 L230 142 V174 Q230 212 182 232 Q134 212 134 174 V142 Z" fill="url(#shield)"/>
+  <g fill="#ffffff">
+    <rect x="174" y="152" width="16" height="50" rx="3"/>
+    <rect x="157" y="169" width="50" height="16" rx="3"/>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <!-- AppIcon.svg for the smallest sizes (16 to 24), on the pixel grid: the card with its band and the member's
+       head, and the blue shield with a white cross. -->
+  <rect x="0" y="0" width="16" height="16" rx="3" fill="#18263a"/>
+  <rect x="1" y="3" width="12" height="8" rx="1" fill="#eef3f8"/>
+  <rect x="1" y="3" width="12" height="2" fill="#4a9bff"/>
+  <rect x="2" y="6" width="3" height="3" fill="#3a7fe6"/>
+  <rect x="6" y="6" width="3" height="1" fill="#7f91a7"/>
+  <path d="M11.5 7 L15 8 V11 Q15 14 11.5 15.5 Q8 14 8 11 V8 Z" fill="#3d8bfd" stroke="#0b1119" stroke-width="0.8" stroke-linejoin="round"/>
+  <rect x="11" y="8" width="1" height="5" fill="#ffffff"/>
+  <rect x="9" y="10" width="5" height="1" fill="#ffffff"/>
+</svg>

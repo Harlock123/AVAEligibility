@@ -21,7 +21,7 @@ public sealed class DeniedTests
         Assert.Equal([("CO", "27")], list[0].DenialCodes);
         Assert.Equal("CO-31: Patient cannot be identified as our insured.", list[1].Denial);
         Assert.Equal((new DateOnly(2026, 11, 4), "TGM01", "TG55090123", "99214", 220m), (list[1].Date!.Value, list[1].PayerId, list[1].MemberId, list[1].Procedure, list[1].Charge!.Value));
-        Assert.False(AppointmentList.Load(Samples.Path("appointments.csv")).Any(a => a.Denied));
+        Assert.DoesNotContain(AppointmentList.Load(Samples.Path("appointments.csv")), a => a.Denied);
     }
 
     [Fact]
