@@ -131,13 +131,18 @@ ELIG_SHOTS=Screenshots dotnet test --filter Screenshots     # the README's pictu
   `AgentTests.ToolNames`, a test, and a line in the README. Recipes are run call by call.
 - **The icon** is drawn in `src/AVAEligibility/Assets/Icon/AppIcon.svg` (and `AppIcon-small.svg` for 16 to 24 px);
   run `make-icons.sh` beside them after changing either and commit the `.ico`, `.png` and `.icns` it writes. Every
-  window gets the icon from a style in `App.cs`, so new windows need nothing. On macOS the build (`build.yml`, on
-  Linux) puts everything published in `AVAEligibility.app/Contents/MacOS` with `packaging/macos/Info.plist` (its
-  version follows `Directory.Build.props`'s); on Linux, `AVAEligibility install-desktop` (`DesktopEntry.cs`, run by
+  window gets the icon from a style in `App.cs`, so new windows need nothing. The macOS builds are made on a
+  `macos-15` runner: `build.yml` puts the program in `AVAEligibility.app/Contents/MacOS` with
+  `packaging/macos/Info.plist` (`__VERSION__` from `Directory.Build.props`), seals the bundle with an ad hoc
+  `codesign`, and starts the arm64 one with `--version`. CI checks every Windows `.exe` embeds the icon
+  (`tools/check_exe_icon.py`) and every program is one self-extracting file (`tools/check_single_file.py`); keep both.
+  `--version`/`-v` prints `AVAEligibility <version>` with no window. On Linux, `AVAEligibility install-desktop` (`DesktopEntry.cs`, run by
   `Program` before any window) writes a desktop entry whose `StartupWMClass` is the window's X11 class, `AVAEligibility`.
 - **No real data in the repository.** Every person, payer, member ID and NPI in the samples is invented.
 
 ## Making a change
 
 - Run `dotnet test` after any change.
-- Pushes to `main` publish builds to the rolling `latest` pre-release; a `v*` tag makes a proper release.
+- Pushes to `main` publish builds to the rolling `latest` pre-release; a `v*` tag makes a proper release, its notes
+  starting with `packaging/release-install.md`. Each build job attaches its own file to the release (no Actions
+  artifacts: the account's artifact storage is full).

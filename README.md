@@ -32,9 +32,11 @@ Builds for Windows, macOS and Linux (Intel/AMD and ARM) are on the
 installing):
 
 - **Windows:** run `AVAEligibility.exe`.
-- **macOS:** open `AVAEligibility.app` (drag it to Applications if you like). It isn't signed with a developer
-  certificate, so the first time, right-click it and choose Open (or run `xattr -dr com.apple.quarantine
-  AVAEligibility.app`).
+- **macOS:** open `AVAEligibility.app` (drag it to Applications if you like). It isn't signed with an Apple
+  developer ID, so the first time macOS won't open it: choose **Done**, then in **System Settings › Privacy &
+  Security** scroll down to the note about AVAEligibility and click **Open Anyway**. If macOS says instead that the
+  app "is damaged", it isn't: run `xattr -dr com.apple.quarantine AVAEligibility.app` once in Terminal, in the folder
+  it is in.
 - **Linux:** run `./AVAEligibility`. To put it in the app launcher (Omarchy's included) with its icon, run
   `./AVAEligibility install-desktop` once; again if you move the program, and `./AVAEligibility uninstall-desktop`
   takes it out. It writes `~/.local/share/applications/avaeligibility.desktop` and the icon, and needs no root.
@@ -42,6 +44,8 @@ installing):
 **The icon**, an insurance card under a shield, is drawn in `src/AVAEligibility/Assets/Icon/AppIcon.svg` (and
 `AppIcon-small.svg`, simpler, for 16 to 24 px); `make-icons.sh` beside them renders `AppIcon.ico` (the Windows .exe's,
 and every window's), `AppIcon.png` (the Linux desktop entry's) and `AppIcon.icns` (the macOS app's).
+
+`AVAEligibility --version` (or `-v`) prints the name and version and opens no window.
 
 ## Reading an answer
 
